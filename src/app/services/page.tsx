@@ -16,7 +16,7 @@ export default function ServicesPage() {
   const kensingtonProject = PROJECTS_DATA[1];
 
   return (
-    <main className="min-h-screen bg-[#FFFFFF] text-[#181412] pt-28 md:pt-36">
+    <div className="min-h-screen bg-white text-espresso pt-10 md:pt-14">
       {/* Header Section */}
       <section className="max-w-[1440px] mx-auto px-6 md:px-12 pb-20 md:pb-28 border-b border-[#181412]/10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
@@ -165,6 +165,6 @@ export default function ServicesPage() {
 
       {/* Interactive Neurodesign Tool */}
       <NeurodesignExplorer />
-    </main>
+    </div>
   );
 }

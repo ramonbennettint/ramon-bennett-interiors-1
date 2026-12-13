@@ -46,10 +46,7 @@ export default function StudioPage() {
           </div>
         )}
 
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 via-black/20 to-transparent px-6 sm:px-12 py-8 flex items-end justify-between">
-          <div className="text-white/90 text-[11px] uppercase tracking-[0.28em] font-sans">
-            {locale === "en" ? "LONDON · SALVADOR" : "LONDRES · SALVADOR"}
-          </div>
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 via-black/20 to-transparent px-6 sm:px-12 py-8 flex items-end justify-start">
           <button
             type="button"
             onClick={() => setVideoModalOpen(true)}

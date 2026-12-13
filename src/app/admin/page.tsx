@@ -288,7 +288,7 @@ export default function AdminDashboardPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#FFFFFF] text-[#181412] pt-28 md:pt-36 pb-28">
+    <div className="min-h-screen bg-white text-espresso pt-10 md:pt-14 pb-28">
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         {/* Top Studio CMS Bar */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between pb-12 border-b border-[#181412]/10 gap-6">
@@ -857,6 +857,6 @@ export default function AdminDashboardPage() {
           </div>
         )}
       </div>
-    </main>
+    </div>
   );
 }

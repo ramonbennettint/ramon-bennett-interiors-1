@@ -21,7 +21,7 @@ export default function JournalArticlePage() {
   const relatedEssays = essays.filter((item) => item.slug !== essay.slug);
 
   return (
-    <main className="min-h-screen bg-[#FFFFFF] text-[#181412] pt-28 md:pt-36">
+    <div className="min-h-screen bg-white text-espresso pt-10 md:pt-14">
       {/* Top Breadcrumb */}
       <div className="max-w-[1040px] mx-auto px-6 md:px-12 pb-8">
         <Link
@@ -180,6 +180,6 @@ export default function JournalArticlePage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

@@ -98,7 +98,7 @@ export default function FounderPage() {
   const { locale, openConcierge } = useStudio();
 
   return (
-    <main className="min-h-screen bg-[#FFFFFF] text-[#181412] pt-28 md:pt-36">
+    <div className="min-h-screen bg-white text-espresso pt-10 md:pt-14">
       {/* Editorial Portrait & Unified Brand Manifesto */}
       <section className="max-w-[1440px] mx-auto px-6 md:px-12 pb-24 md:pb-32 border-b border-[#181412]/10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -388,6 +388,6 @@ export default function FounderPage() {
 
       {/* STUDIO DISPATCHES: AUTHENTIC CLIENT ASSETS & SOCIAL PROOF */}
       <StudioDispatches />
-    </main>
+    </div>
   );
 }

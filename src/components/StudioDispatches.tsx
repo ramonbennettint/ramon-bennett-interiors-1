@@ -44,8 +44,8 @@ const INSTAGRAM_POSTS = [
   },
   {
     id: "ig-8",
-    image: "/images/home_courtyard_pool.jpg",
-    alt: "Biophilic Courtyard Architecture — Hand-Laid Regional Stone & Still Water",
+    image: "/images/04_bespoke_joinery_atelier_detail.jpg",
+    alt: "Bespoke Joinery Detail — Fluted Brazilian Walnut, Brushed Brass & Calacatta Viola Marble",
   },
 ];
 

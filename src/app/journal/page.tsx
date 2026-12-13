@@ -14,7 +14,7 @@ export default function JournalPage() {
   const remainingEssays = essays.slice(1);
 
   return (
-    <main className="min-h-screen bg-[#FFFFFF] text-[#181412] pt-28 md:pt-36">
+    <div className="min-h-screen bg-white text-espresso pt-10 md:pt-14">
       {/* Editorial Header */}
       <section className="max-w-[1440px] mx-auto px-6 md:px-12 pb-16 md:pb-24 border-b border-[#181412]/10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
@@ -175,6 +175,6 @@ export default function JournalPage() {
           </button>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

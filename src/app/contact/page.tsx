@@ -71,7 +71,7 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#FFFFFF] text-[#181412] pt-28 md:pt-36">
+    <div className="min-h-screen bg-white text-espresso pt-10 md:pt-14">
       {/* Top Heading */}
       <section className="max-w-[1440px] mx-auto px-6 md:px-12 pb-16 md:pb-24 border-b border-[#181412]/10">
         <div className="max-w-4xl">
@@ -444,6 +444,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
