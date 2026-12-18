@@ -90,6 +90,96 @@ const SERVICES_ROWS = [
   },
 ];
 
+const DESIGN_PROCESS_STAGES = [
+  {
+    number: "01",
+    title: { en: "01. Initial Consultation", pt: "01. Consulta Inicial" },
+    desc: {
+      en: "Understanding your needs, lifestyle and vision.",
+      pt: "Compreendendo suas necessidades, rotina e visão.",
+    },
+    image: "/images/05_rua_do_palacio_hospitality_lounge.jpg",
+  },
+  {
+    number: "02",
+    title: {
+      en: "02. Briefing & Site Assessment",
+      pt: "02. Briefing & Levantamento",
+    },
+    desc: {
+      en: "Analyzing the space and possibilities.",
+      pt: "Analisando o espaço e seu potencial arquitetônico.",
+    },
+    image: "/images/studio_craftsmanship_1.jpg",
+  },
+  {
+    number: "03",
+    title: { en: "03. Concept Development", pt: "03. Conceito Criativo" },
+    desc: {
+      en: "Creating the aesthetic direction and mood.",
+      pt: "Definindo a direção estética, paletas e atmosfera.",
+    },
+    image: "/images/04_bespoke_joinery_atelier_detail.jpg",
+  },
+  {
+    number: "04",
+    title: {
+      en: "04. Design Development",
+      pt: "04. Desenvolvimento de Projeto",
+    },
+    desc: {
+      en: "Developing detailed plans and visualizations.",
+      pt: "Elaborando plantas detalhadas e visualizações 3D.",
+    },
+    image: "/images/01_hero_salvador_london_penthouse.jpg",
+  },
+  {
+    number: "05",
+    title: { en: "05. FF&E Selection", pt: "05. Curadoria de Mobiliário" },
+    desc: {
+      en: "Curating furniture, finishes and décor.",
+      pt: "Selecionando peças, acabamentos e objetos autorais.",
+    },
+    image: "/images/studio_craftsmanship_2.jpeg",
+  },
+  {
+    number: "06",
+    title: {
+      en: "06. Procurement & Budgeting",
+      pt: "06. Suprimentos & Orçamento",
+    },
+    desc: {
+      en: "Sourcing, negotiating and planning investments.",
+      pt: "Cotação, negociação e planejamento de investimentos.",
+    },
+    image: "/images/11_journal_neurodesign_essay_cover.jpg",
+  },
+  {
+    number: "07",
+    title: {
+      en: "07. Project Management",
+      pt: "07. Gestão & Acompanhamento",
+    },
+    desc: {
+      en: "Overseeing the implementation with precision.",
+      pt: "Supervisionando a execução em obra com precisão.",
+    },
+    image: "/images/12_salvador_atelier_woodworking.jpg",
+  },
+  {
+    number: "08",
+    title: {
+      en: "08. Final Styling & Handover",
+      pt: "08. Produção Final & Entrega",
+    },
+    desc: {
+      en: "Perfecting the details and delivering excellence.",
+      pt: "Aperfeiçoando cada detalhe e entregando a obra pronta.",
+    },
+    image: "/images/10_neurodesign_master_suite_2400k.jpg",
+  },
+];
+
 export default function ServicesPage() {
   const { locale, openConcierge } = useStudio();
 
@@ -228,6 +318,58 @@ export default function ServicesPage() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* 3.5. OUR DESIGN PROCESS — FROM VISION TO REALITY (8 STAGES RIGHT BEFORE CONTACT) */}
+      <section
+        id="design-process"
+        className="bg-[#FAF6F0] py-20 lg:py-28 px-5 md:px-10 border-t border-espresso/10"
+      >
+        <div className="max-w-[1320px] mx-auto space-y-12 lg:space-y-14">
+          <div className="text-center space-y-3">
+            <div className="flex items-center justify-center gap-6">
+              <div className="hidden sm:block h-[1px] flex-1 bg-bronze/40" />
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-light text-espresso tracking-tight">
+                {locale === "en" ? "Our Design Process" : "Nosso Processo Criativo"}
+              </h2>
+              <div className="hidden sm:block h-[1px] flex-1 bg-bronze/40" />
+            </div>
+
+            <p className="font-serif italic text-lg sm:text-xl text-espresso/85">
+              {locale === "en" ? "From Vision to Reality" : "Da Visão à Realidade"}
+            </p>
+
+            <p className="text-xs sm:text-sm text-umber font-light max-w-2xl mx-auto">
+              {locale === "en"
+                ? "Our process combines creativity, expertise and attention to detail, guiding every project through eight carefully considered stages."
+                : "Nosso processo une criatividade, rigor técnico e atenção aos detalhes, conduzindo cada projeto por oito etapas cuidadosamente estruturadas."}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-7 gap-y-10">
+            {DESIGN_PROCESS_STAGES.map((stage) => (
+              <div key={stage.number} className="group space-y-3.5">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-white shadow-sm">
+                  <Image
+                    src={stage.image}
+                    alt={stage.title[locale]}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover object-center transition-transform duration-700 ease-editorial group-hover:scale-105"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <h3 className="font-serif text-lg sm:text-xl text-espresso font-normal">
+                    {stage.title[locale]}
+                  </h3>
+                  <p className="text-xs sm:text-[13px] text-umber font-light leading-relaxed">
+                    {stage.desc[locale]}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
