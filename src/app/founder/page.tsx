@@ -101,7 +101,7 @@ export default function FounderPage() {
       {/* SECTION 1: 50/50 FULL-BLEED EDITORIAL MAGAZINE SPREAD */}
       <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[calc(100vh-108px)] bg-white border-b border-espresso/10">
         {/* Left 50%: Pure White Editorial Print Page */}
-        <div className="flex flex-col justify-between px-6 sm:px-10 lg:px-14 xl:px-20 py-10 lg:py-14 bg-white">
+        <div className="flex flex-col justify-between px-6 sm:px-10 lg:px-10 xl:px-14 py-8 lg:py-12 bg-white">
           {/* Top-Left Running Editorial Kicker */}
           <div className="space-y-1.5">
             <p className="font-serif text-xs sm:text-sm tracking-[0.26em] uppercase text-espresso">
@@ -113,15 +113,15 @@ export default function FounderPage() {
           </div>
 
           {/* Generous Magazine Negative Space + Lower Asymmetric 2-Column Editorial Composition */}
-          <div className="pt-16 lg:pt-28 pb-10">
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div className="pt-10 lg:pt-16 pb-8">
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-8 lg:gap-8 xl:gap-10 items-start">
               {/* Left Sub-Column: Monumental Uppercase Display Title + Editorial Lead */}
-              <div className="sm:col-span-5 space-y-5">
+              <div className="sm:col-span-6 space-y-5">
                 <motion.h1
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                  className="font-serif text-3xl sm:text-[34px] xl:text-[42px] font-light uppercase tracking-[0.04em] leading-[1.08] text-espresso"
+                  className="font-serif text-[30px] sm:text-[26px] lg:text-[24px] xl:text-[29px] 2xl:text-[32px] font-light uppercase tracking-[0.015em] leading-[1.1] text-espresso"
                 >
                   {locale === "en" ? (
                     <>
@@ -181,7 +181,7 @@ export default function FounderPage() {
               </div>
 
               {/* Right Sub-Column: Concise Magazine Body Paragraphs */}
-              <div className="sm:col-span-7 space-y-5 text-[13.5px] sm:text-[14.5px] leading-[1.85] text-umber font-light">
+              <div className="sm:col-span-6 space-y-4 text-[13.5px] sm:text-[14px] leading-[1.8] text-umber font-light">
                 <p>
                   {locale === "en"
                     ? "My interior design practice is not separate from my work in human relationships, writing, and speaking. Every relationship unfolds inside a room—and every room either nurtures intimacy or quietly erodes it."
