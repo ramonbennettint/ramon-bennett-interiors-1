@@ -85,110 +85,69 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2.3. STUDIO STORY AND TEAM (Sophie Paterson Warm Color Band + Overlapping Collage) */}
+      {/* 2.3. STUDIO STORY AND TEAM (Overlapping Light-Stone Editorial Panel on White Canvas) */}
       <section
         id="studio-story"
-        className="bg-[#F4EFE8] py-24 lg:py-32 px-5 md:px-10 border-y border-espresso/10"
+        className="bg-white py-20 lg:py-28 px-5 md:px-10 border-b border-espresso/10"
       >
-        <div className="max-w-[1360px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            {/* Overlapping Studio Portrait + Heritage Joinery + Smaller Logo Crest */}
-            <div className="lg:col-span-7">
-              <div className="relative pb-12 sm:pb-16 pr-6 sm:pr-12">
-                {/* Primary Portrait: Founder Ramon Bennett */}
-                <div className="w-[78%] sm:w-[76%] relative aspect-[4/5] overflow-hidden bg-white shadow-sm">
-                  <Image
-                    src="/images/people_ramon.png"
-                    alt="Ramon Bennett — Founder & Creative Director"
-                    fill
-                    sizes="(max-width: 1024px) 75vw, 45vw"
-                    className="object-cover object-top transition-transform duration-1000 ease-editorial hover:scale-105"
-                  />
-                </div>
-
-                {/* Secondary Overlapping Photograph: Master Bespoke Joinery Heritage */}
-                <div className="w-[46%] sm:w-[44%] aspect-[4/5] absolute bottom-0 right-0 z-10 border-[6px] sm:border-[10px] border-[#F4EFE8] shadow-xl overflow-hidden bg-white">
-                  <Image
-                    src="/images/studio_craftsmanship_1.jpg"
-                    alt="Márcia Ribeiro — 30 Years of Master Bespoke Joinery"
-                    fill
-                    sizes="(max-width: 1024px) 45vw, 25vw"
-                    className="object-cover object-center transition-transform duration-1000 ease-editorial hover:scale-105"
-                  />
-                </div>
-
-                {/* Smaller Overlapping Studio Crest / Logo Plate */}
-                <div className="absolute top-6 right-2 sm:top-10 sm:right-6 z-20 w-20 h-20 sm:w-24 sm:h-24 bg-white border border-espresso/10 shadow-md flex items-center justify-center p-3 sm:p-4">
-                  <div className="relative w-full h-full">
-                    <Image
-                      src="/images/logo_seahorse.png"
-                      alt="Ramon Bennett Interiors Crest"
-                      fill
-                      sizes="96px"
-                      className="object-contain object-center"
-                    />
-                  </div>
-                </div>
+        <div className="max-w-[1160px] mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+            {/* Left Tall Architectural / Atelier Portrait */}
+            <div className="lg:col-start-1 lg:col-span-6 lg:row-start-1">
+              <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#ECE8E0]">
+                <Image
+                  src="/images/studio_craftsmanship_1.jpg"
+                  alt="Ramon Bennett Interiors — 30 Years of Master Bespoke Joinery & Family Tradition"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-center transition-transform duration-1000 ease-editorial hover:scale-105"
+                />
               </div>
             </div>
 
-            {/* Editorial Narrative Column (Sophie Paterson style) */}
-            <div className="lg:col-span-5 space-y-6">
-              <span className="text-[11px] uppercase tracking-[0.28em] text-bronze block">
-                {locale === "en" ? "THE STUDIO & TEAM" : "O ESTÚDIO & EQUIPE"}
-              </span>
+            {/* Right Overlapping Pale Stone Editorial Panel */}
+            <div className="lg:col-start-5 lg:col-span-7 lg:row-start-1 relative z-10 -mt-10 mx-4 sm:mx-8 lg:mt-0 lg:mx-0">
+              <div className="bg-[#F3F2ED] p-8 sm:p-12 lg:p-14 xl:p-16 space-y-6 shadow-sm">
+                <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-bronze block">
+                  {locale === "en" ? "THE STUDIO & TEAM" : "O ESTÚDIO & EQUIPE"}
+                </span>
 
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-light text-espresso leading-[1.14]">
-                {locale === "en"
-                  ? "An International Perspective. A Family Tradition. A Deeply Personal Approach."
-                  : "Uma Perspectiva Internacional. Uma Tradição Familiar. Uma Abordagem Profundamente Pessoal."}
-              </h2>
-
-              <div className="space-y-4 text-umber text-sm sm:text-base leading-relaxed font-light">
-                <p>
+                <h2 className="font-serif text-2xl sm:text-3xl lg:text-[34px] font-light text-espresso leading-[1.2]">
                   {locale === "en"
-                    ? "Founded by Ramon Bennett after seventeen years in London across Human Sciences, Law, and Psychotherapy, our studio bridges European architectural restraint with the warmth of Brazilian craftsmanship."
-                    : "Fundado por Ramon Bennett após dezessete anos em Londres dedicados às Ciências Humanas, Direito e Psicoterapia, nosso estúdio une o rigor arquitetônico europeu ao calor da marcenaria artesanal brasileira."}
-                </p>
-                <p>
-                  {locale === "en"
-                    ? "Together with his aunt Márcia Ribeiro—who brings over thirty years of master bespoke joinery in Salvador—and his sister Mariana Figueiredo, who governs legal and operational delivery, the team executes every commission from initial spatial psychology diagnosis to bespoke fabrication."
-                    : "Ao lado de sua tia Márcia Ribeiro — com mais de trinta anos de maestria em marcenaria sob medida em Salvador — e de sua irmã Mariana Figueiredo, que lidera a governança jurídica e executiva, a equipe conduz cada obra do diagnóstico inicial à fabricação própria."}
-                </p>
-              </div>
+                    ? "An International Perspective. A Family Tradition. A Deeply Personal Approach."
+                    : "Uma Perspectiva Internacional. Uma Tradição Familiar. Uma Abordagem Pessoal."}
+                </h2>
 
-              <div className="pt-4 flex flex-wrap items-center gap-6">
-                <Link
-                  href="/studio"
-                  className="inline-flex items-center gap-2.5 border border-espresso px-7 py-3.5 text-xs uppercase tracking-[0.24em] text-espresso hover:bg-espresso hover:text-white transition-colors duration-300"
-                >
-                  <span>
-                    {locale === "en" ? "Read More" : "Saiba Mais"}
-                  </span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </Link>
-                <Link
-                  href="/founder"
-                  className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.22em] text-umber hover:text-espresso border-b border-umber/40 pb-1 transition-colors"
-                >
-                  <span>{locale === "en" ? "Meet Ramon Bennett" : "Ramon Bennett"}</span>
-                </Link>
+                <div className="space-y-4 font-serif text-[15px] sm:text-base text-umber leading-[1.85] font-light">
+                  <p>
+                    {locale === "en"
+                      ? "Founded by Ramon Bennett after seventeen years in London across Human Sciences, Law, and Psychotherapy, our studio bridges European architectural restraint with three decades of bespoke Brazilian craftsmanship."
+                      : "Fundado por Ramon Bennett após dezessete anos em Londres dedicados às Ciências Humanas, Direito e Psicoterapia, nosso estúdio une o rigor arquitetônico europeu a três décadas de alta marcenaria brasileira."}
+                  </p>
+                  <p>
+                    {locale === "en"
+                      ? "Together with master joiner Márcia Ribeiro in Salvador and operations director Mariana Figueiredo, we execute every residence from initial spatial psychology diagnosis to millimetric turnkey installation."
+                      : "Ao lado da mestre em marcenaria Márcia Ribeiro em Salvador e da diretora executiva Mariana Figueiredo, conduzimos cada residência do diagnóstico espacial à entrega final sob medida."}
+                  </p>
+                </div>
+
+                <p className="font-mono text-[10.5px] uppercase tracking-[0.24em] text-umber/90 pt-1">
+                  {locale === "en"
+                    ? "— A THREE-DECADE FAMILY LINEAGE"
+                    : "— TRÊS DÉCADAS DE TRADIÇÃO FAMILIAR"}
+                </p>
+
+                <div className="pt-2">
+                  <Link
+                    href="/studio"
+                    className="inline-flex items-center gap-2 border-b border-espresso/45 pb-1 text-[11px] uppercase tracking-[0.24em] text-espresso hover:text-bronze hover:border-bronze transition-colors"
+                  >
+                    <span>{locale === "en" ? "Read More" : "Saiba Mais"}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
               </div>
             </div>
-          </div>
-
-          {/* Box-Free Family Lineage Strip Below */}
-          <div className="mt-16 lg:mt-20 pt-8 border-t border-espresso/15 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <p className="font-serif text-xl sm:text-2xl text-espresso font-light">
-              {locale === "en"
-                ? "A Three-Decade Family Lineage"
-                : "Três Décadas de Tradição Familiar"}
-            </p>
-            <p className="text-sm text-umber font-light max-w-xl">
-              {locale === "en"
-                ? "Ramon Bennett alongside master joiner Márcia Ribeiro and operations director Mariana Figueiredo."
-                : "Ramon Bennett ao lado da mestre em marcenaria Márcia Ribeiro e da diretora de operações Mariana Figueiredo."}
-            </p>
           </div>
         </div>
       </section>
