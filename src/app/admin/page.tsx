@@ -11,7 +11,7 @@ import {
   CheckCircle2,
   ExternalLink,
   Layers,
-  Sparkles,
+  Compass,
   Trash2,
 } from "lucide-react";
 import { useStudio } from "@/context/StudioContext";
@@ -294,14 +294,14 @@ export default function AdminDashboardPage() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between pb-12 border-b border-[#181412]/10 gap-6">
           <div>
             <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#8C6239] mb-2">
-              <Sparkles className="w-4 h-4" />
+              <Compass className="w-4 h-4" />
               ZERO-CODE STUDIO OWNERSHIP PORTAL
             </div>
             <h1 className="font-serif text-4xl sm:text-5xl text-[#181412]">
               Ramon Bennett Visual Studio CMS
             </h1>
             <p className="mt-2 text-[#524942] text-sm md:text-base max-w-2xl">
-              Upload new Before & After projects, attach Google Flow / Instagram Reel videos, publish Journal monographs, and review Brevo client inquiries without touching code.
+              Upload new Before & After projects, attach Google Flow / Instagram Reel videos, publish Journal monographs, and review studio concierge client inquiries without touching code.
             </p>
           </div>
 
@@ -802,16 +802,16 @@ export default function AdminDashboardPage() {
           </div>
         )}
 
-        {/* TAB 4: CLIENT INQUIRIES & BREVO LOG */}
+        {/* TAB 4: CLIENT INQUIRIES & STUDIO CONCIERGE LOG */}
         {activeTab === "inquiries" && (
           <div className="bg-[#F8F8F6] border border-[#181412]/15 p-8 md:p-12 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#181412]/10 pb-6">
               <div>
                 <h2 className="font-serif text-3xl text-[#181412]">
-                  Client Commission Dossiers & Brevo CRM Log
+                  Client Commission Dossiers & Inquiry Log
                 </h2>
                 <p className="text-xs text-[#524942] mt-1">
-                  All submissions from the Consultation Concierge drawer and `/contact` page are forwarded to `/api/inquire` (Brevo) and mirrored below.
+                  All submissions from the Consultation Concierge drawer and `/contact` page are forwarded to the studio inbox and mirrored below.
                 </p>
               </div>
               <span className="px-4 py-2 bg-[#161311] text-[#FFFFFF] font-mono text-xs">

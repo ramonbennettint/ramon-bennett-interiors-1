@@ -146,10 +146,10 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
         aspect: "portrait",
       },
       {
-        src: "/images/home_courtyard_pool.jpg",
+        src: "/images/12_salvador_atelier_woodworking.jpg",
         caption: {
-          en: "Restorative courtyard plunge pool framed by hand-laid regional stone masonry and warm limewashed plaster.",
-          pt: "Piscina contemplativa no pátio interno emoldurada por alvenaria de pedra regional esculpida à mão.",
+          en: "Salvador atelier master craftsman hand-fitting unlacquered brushed brass inlays into fluted Brazilian Freijó panels.",
+          pt: "Mestre marceneiro do atelier em Salvador ajustando frisos de latão escovado em painéis de Freijó brasileiro.",
         },
         aspect: "landscape",
       },
@@ -816,7 +816,7 @@ export const NEURODESIGN_ARCHETYPES = [
     kelvinTemp: "2700K — Golden Hour Architectural Wash",
     acousticRating: "NRC 0.65 (Slatted Freijó Ceiling & Wall Baffling)",
     recommendedProjectSlug: "alphaville-i",
-    previewImage: "/images/home_courtyard_pool.jpg",
+    previewImage: "/images/03_after_alphaville_transformed.jpg",
     palette: [
       { name: "Honed Bahian Travertine", hex: "#DFD5C3" },
       { name: "Natural Brazilian Freijó", hex: "#8B5A36" },

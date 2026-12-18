@@ -75,7 +75,7 @@ export default function FounderPage() {
             <p className="font-serif text-xs sm:text-sm tracking-[0.26em] uppercase text-espresso">
               {locale === "en" ? "THE INTERVIEW" : "A ENTREVISTA"}
             </p>
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-umber/80">
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-umber">
               RAMON BENNETT · LONDON | SALVADOR
             </p>
           </div>
@@ -157,7 +157,7 @@ export default function FounderPage() {
             </div>
           </div>
 
-          <div className="pt-6 border-t border-espresso/10 flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.2em] text-umber/70">
+          <div className="pt-6 border-t border-espresso/10 flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.2em] text-umber">
             <span>RAMON BENNETT INTERIORS</span>
             <span>LONDON | SALVADOR</span>
           </div>
