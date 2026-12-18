@@ -107,35 +107,33 @@ export default function HomePage() {
 
             {/* Right Overlapping Pale Stone Editorial Panel */}
             <div className="lg:col-start-5 lg:col-span-7 lg:row-start-1 relative z-10 -mt-10 mx-4 sm:mx-8 lg:mt-0 lg:mx-0">
-              <div className="bg-[#F3F2ED] p-8 sm:p-12 lg:p-14 xl:p-16 space-y-6 shadow-sm">
+              <div className="bg-[#F3F2ED] p-8 sm:p-10 lg:p-12 xl:p-14 space-y-5 shadow-sm">
                 <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-bronze block">
-                  {locale === "en" ? "THE STUDIO & TEAM" : "O ESTÚDIO & EQUIPE"}
+                  {locale === "en" ? "THE STUDIO" : "O ESTÚDIO"}
                 </span>
 
-                <h2 className="font-serif text-2xl sm:text-3xl lg:text-[34px] font-light text-espresso leading-[1.2]">
-                  {locale === "en"
-                    ? "An International Perspective. A Family Tradition. A Deeply Personal Approach."
-                    : "Uma Perspectiva Internacional. Uma Tradição Familiar. Uma Abordagem Pessoal."}
-                </h2>
-
-                <div className="space-y-4 font-serif text-[15px] sm:text-base text-umber leading-[1.85] font-light">
+                <div className="space-y-4 font-serif text-[14.5px] sm:text-[15px] text-umber leading-[1.82] font-light">
                   <p>
                     {locale === "en"
-                      ? "Founded by Ramon Bennett after seventeen years in London across Human Sciences, Law, and Psychotherapy, our studio bridges European architectural restraint with three decades of bespoke Brazilian craftsmanship."
-                      : "Fundado por Ramon Bennett após dezessete anos em Londres dedicados às Ciências Humanas, Direito e Psicoterapia, nosso estúdio une o rigor arquitetônico europeu a três décadas de alta marcenaria brasileira."}
+                      ? "Ramon Bennett Interiors is a family owned boutique interior design studio with offices in London and Salvador, delivering residential, commercial and hospitality projects for clients internationally."
+                      : "A Ramon Bennett Interiors é um estúdio boutique familiar de design de interiores com escritórios em Londres e Salvador, desenvolvendo projetos residenciais, comerciais e de hospitalidade para clientes internacionais."}
                   </p>
                   <p>
                     {locale === "en"
-                      ? "Together with master joiner Márcia Ribeiro in Salvador and operations director Mariana Figueiredo, we execute every residence from initial spatial psychology diagnosis to millimetric turnkey installation."
-                      : "Ao lado da mestre em marcenaria Márcia Ribeiro em Salvador e da diretora executiva Mariana Figueiredo, conduzimos cada residência do diagnóstico espacial à entrega final sob medida."}
+                      ? "Bringing together over three decades of combined expertise, our dedicated team of six creative and technical professionals combines the personal attention of a family practice with a sophisticated approach to design, craftsmanship and the finest details."
+                      : "Reunindo mais de três décadas de experiência combinada, nossa equipe dedicada de seis profissionais criativos e técnicos alia o atendimento pessoal de um estúdio familiar a uma abordagem sofisticada em design, ofício artesanal e atenção aos mínimos detalhes."}
+                  </p>
+                  <p>
+                    {locale === "en"
+                      ? "Under the creative direction of interior designer Ramon Bennett, whose background in human behaviour and relationships brings a distinctive perspective to the practice, we explore the relationship between people and their surroundings. Our approach considers not only the aesthetic and functional qualities of an interior, but also how thoughtfully designed environments can influence mood, perception and human experience."
+                      : "Sob a direção criativa do designer de interiores Ramon Bennett, cuja formação em comportamento humano e relações confere uma perspectiva singular à prática, exploramos a conexão entre as pessoas e os espaços que habitam. Nossa abordagem considera não apenas a estética e a funcionalidade de um ambiente, mas também como espaços pensados com sensibilidade influenciam o humor, a percepção e a experiência humana."}
+                  </p>
+                  <p>
+                    {locale === "en"
+                      ? "The result is a considered balance of timeless elegance, contemporary sophistication and individuality, creating interiors that are as meaningful as they are beautiful."
+                      : "O resultado é um equilíbrio preciso entre elegância atemporal, sofisticação contemporânea e individualidade, criando interiores tão significativos quanto belos."}
                   </p>
                 </div>
-
-                <p className="font-mono text-[10.5px] uppercase tracking-[0.24em] text-umber/90 pt-1">
-                  {locale === "en"
-                    ? "— A THREE-DECADE FAMILY LINEAGE"
-                    : "— TRÊS DÉCADAS DE TRADIÇÃO FAMILIAR"}
-                </p>
 
                 <div className="pt-2">
                   <Link
