@@ -83,43 +83,43 @@ export default function StudioPage() {
         </div>
       </section>
 
-      {/* 2.3. STUDIO STORY AND TEAM (Sophie Paterson Editorial Presentation) */}
-      <section className="bg-white pb-24 lg:pb-36 px-5 md:px-10 border-b border-espresso/10">
-        <div className="max-w-[1360px] mx-auto space-y-24">
+      {/* 2.3. STUDIO STORY AND TEAM (Sophie Paterson Warm Color Band + Overlapping Collage) */}
+      <section
+        id="studio-story"
+        className="bg-[#F4EFE8] py-24 lg:py-32 px-5 md:px-10 border-y border-espresso/10"
+      >
+        <div className="max-w-[1360px] mx-auto">
           {/* Primary Story & Team Split */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div className="lg:col-span-7">
-              <div className="grid grid-cols-12 gap-4 sm:gap-6 items-end">
-                <div className="col-span-7 relative aspect-[3/4] overflow-hidden bg-[#F8F8F6]">
+              <div className="relative pb-12 sm:pb-16 pr-6 sm:pr-12">
+                <div className="w-[78%] sm:w-[76%] relative aspect-[4/5] overflow-hidden bg-white shadow-sm">
                   <Image
                     src="/images/people_ramon.png"
                     alt="Ramon Bennett — Founder & Creative Director"
                     fill
-                    sizes="(max-width: 1024px) 60vw, 35vw"
+                    sizes="(max-width: 1024px) 75vw, 45vw"
                     className="object-cover object-top transition-transform duration-1000 ease-editorial hover:scale-105"
                   />
                 </div>
-                <div className="col-span-5 space-y-4 sm:space-y-6">
-                  <div className="relative aspect-[4/5] overflow-hidden bg-[#F8F8F6]">
+                <div className="w-[46%] sm:w-[44%] aspect-[4/5] absolute bottom-0 right-0 z-10 border-[6px] sm:border-[10px] border-[#F4EFE8] shadow-xl overflow-hidden bg-white">
+                  <Image
+                    src="/images/studio_craftsmanship_1.jpg"
+                    alt="Márcia Ribeiro — 30 Years of Master Bespoke Joinery"
+                    fill
+                    sizes="(max-width: 1024px) 45vw, 25vw"
+                    className="object-cover object-center transition-transform duration-1000 ease-editorial hover:scale-105"
+                  />
+                </div>
+                <div className="absolute top-6 right-2 sm:top-10 sm:right-6 z-20 w-20 h-20 sm:w-24 sm:h-24 bg-white border border-espresso/10 shadow-md flex items-center justify-center p-3 sm:p-4">
+                  <div className="relative w-full h-full">
                     <Image
-                      src="/images/studio_craftsmanship_1.jpg"
-                      alt="Márcia Ribeiro — 30 Years of Master Bespoke Joinery"
+                      src="/images/logo_seahorse.png"
+                      alt="Ramon Bennett Interiors Crest"
                       fill
-                      sizes="(max-width: 1024px) 40vw, 25vw"
-                      className="object-cover object-center transition-transform duration-1000 ease-editorial hover:scale-105"
+                      sizes="96px"
+                      className="object-contain object-center"
                     />
-                  </div>
-                  <div className="p-4 sm:p-5 bg-[#F8F8F6] border border-espresso/10 space-y-1.5">
-                    <p className="font-serif text-base sm:text-lg text-espresso font-normal">
-                      {locale === "en"
-                        ? "A Three-Decade Family Lineage"
-                        : "Três Décadas de Tradição Familiar"}
-                    </p>
-                    <p className="text-xs text-umber font-light leading-relaxed">
-                      {locale === "en"
-                        ? "Ramon Bennett alongside master joiner Márcia Ribeiro and operations director Mariana Figueiredo."
-                        : "Ramon Bennett ao lado da mestre em marcenaria Márcia Ribeiro e da diretora de operações Mariana Figueiredo."}
-                    </p>
                   </div>
                 </div>
               </div>
@@ -144,8 +144,26 @@ export default function StudioPage() {
             </div>
           </div>
 
-          {/* The Three Team Pillars on Clean White Background */}
-          <div className="pt-12 border-t border-espresso/10">
+          {/* Box-Free Family Lineage Strip Below */}
+          <div className="mt-16 lg:mt-20 pt-8 border-t border-espresso/15 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <p className="font-serif text-xl sm:text-2xl text-espresso font-light">
+              {locale === "en"
+                ? "A Three-Decade Family Lineage"
+                : "Três Décadas de Tradição Familiar"}
+            </p>
+            <p className="text-sm text-umber font-light max-w-xl">
+              {locale === "en"
+                ? "Ramon Bennett alongside master joiner Márcia Ribeiro and operations director Mariana Figueiredo."
+                : "Ramon Bennett ao lado da mestre em marcenaria Márcia Ribeiro e da diretora de operações Mariana Figueiredo."}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* The Three Team Pillars on Clean White Background */}
+      <section className="bg-white py-20 lg:py-28 px-5 md:px-10 border-b border-espresso/10">
+        <div className="max-w-[1360px] mx-auto">
+          <div>
             <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
               <span className="text-[11px] uppercase tracking-[0.28em] text-bronze block">
                 {locale === "en" ? "LEADERSHIP" : "LIDERANÇA"}
