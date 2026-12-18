@@ -4,167 +4,264 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Check, ArrowUpRight } from "lucide-react";
 import { useStudio } from "@/context/StudioContext";
-import { SERVICES_DATA, PROJECTS_DATA } from "@/data/studioData";
-import NeurodesignExplorer from "@/components/NeurodesignExplorer";
-import BeforeAfterSlider from "@/components/BeforeAfterSlider";
-import StudioCommissionProtocol from "@/components/StudioCommissionProtocol";
+
+const SECTORS = [
+  {
+    id: "residential",
+    title: { en: "RESIDENTIAL", pt: "RESIDENCIAL" },
+    caption: {
+      en: "Private interiors that reflect a unique way of living, combining timeless design, comfort and lasting value.",
+      pt: "Interiores privados que refletem um modo único de viver, unindo design atemporal, conforto e permanência.",
+    },
+    image: "/images/08_after_kensington_london_sanctuary.jpg",
+    href: "/projects?category=Residential",
+  },
+  {
+    id: "commercial",
+    title: { en: "COMMERCIAL", pt: "COMERCIAL" },
+    caption: {
+      en: "Considered and distinctive environments that enhance brands, experiences and everyday performance.",
+      pt: "Ambientes autorais que fortalecem marcas, elevam a experiência e apoiam a rotina executiva.",
+    },
+    image: "/images/residential_alphaville_1.png",
+    href: "/projects",
+  },
+  {
+    id: "hospitality",
+    title: { en: "HOSPITALITY", pt: "HOSPITALIDADE" },
+    caption: {
+      en: "Distinctive interiors for hotels and private lounges, where atmosphere, story and detail combine.",
+      pt: "Interiores singulares para hotéis e lounges, onde atmosfera, narrativa e detalhe se encontram.",
+    },
+    image: "/images/05_rua_do_palacio_hospitality_lounge.jpg",
+    href: "/projects?category=Hospitality",
+  },
+];
+
+const SERVICES_ROWS = [
+  {
+    title: {
+      en: "INTERIOR DESIGN & INTERIOR ARCHITECTURE",
+      pt: "DESIGN DE INTERIORES & ARQUITETURA",
+    },
+    description: {
+      en: "From concept to delivery, we create cohesive, beautifully resolved interiors that bring together spatial psychology, architectural clarity and bespoke detail.",
+      pt: "Do conceito inicial à entrega final, criamos interiores coesos e bem resolvidos que unem psicologia espacial, precisão arquitetônica e detalhamento exclusivo.",
+    },
+    image: "/images/03_after_alphaville_transformed.jpg",
+    imageAlt: "Interior Design and Architecture — Alphaville I Pavilion",
+  },
+  {
+    title: {
+      en: "FF&E & BESPOKE",
+      pt: "MOBILIÁRIO & MARCENARIA SOB MEDIDA",
+    },
+    description: {
+      en: "Curated furniture, lighting and finishes, alongside full-scale bespoke joinery crafted in our thirty-year Salvador workshop to elevate each space with enduring character.",
+      pt: "Curadoria de mobiliário, luminárias e acabamentos, somada à marcenaria artesanal produzida em nossa oficina de trinta anos em Salvador para conferir caráter atemporal.",
+    },
+    image: "/images/04_bespoke_joinery_atelier_detail.jpg",
+    imageAlt: "Bespoke Joinery Detail — Fluted Walnut and Calacatta Viola",
+  },
+  {
+    title: {
+      en: "PROCUREMENT & INSTALLATION",
+      pt: "SUPRIMENTOS & INSTALAÇÃO EXECUTIVA",
+    },
+    description: {
+      en: "A seamless and disciplined management service, from artisan sourcing and legal governance to on-site fitting, ensuring every element is delivered with precision.",
+      pt: "Gestão completa e rigorosa, da seleção de fornecedores e governança contratual à montagem fina em obra, garantindo execução fiel do início ao fim.",
+    },
+    image: "/images/12_salvador_atelier_woodworking.jpg",
+    imageAlt: "Salvador Atelier Procurement and Craftsmanship",
+  },
+  {
+    title: {
+      en: "FINAL STYLING",
+      pt: "PRODUÇÃO FINAL & CURADORIA DE ARTE",
+    },
+    description: {
+      en: "The finishing layer that brings a sanctuary to life, with considered art, collectible objects and organic textures that add depth, warmth and calm.",
+      pt: "A camada final que desperta a alma do espaço, com obras de arte, objetos selecionados e texturas naturais que trazem profundidade, equilíbrio e acolhimento.",
+    },
+    image: "/images/residential_alphaville_2.png",
+    imageAlt: "Final Styling — Intimate Conversation Salon",
+  },
+];
 
 export default function ServicesPage() {
   const { locale, openConcierge } = useStudio();
-  const kensingtonProject = PROJECTS_DATA[1];
 
   return (
-    <div className="min-h-screen bg-white text-espresso pt-10 md:pt-14">
-      {/* Header Section */}
-      <section className="max-w-[1440px] mx-auto px-6 md:px-12 pb-20 md:pb-28 border-b border-[#181412]/10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
-          <div className="lg:col-span-8">
-            <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-              className="font-serif text-4xl sm:text-6xl lg:text-7xl leading-[1.04] tracking-tight text-[#181412]"
-            >
+    <div className="min-h-screen bg-white text-espresso selection:bg-espresso selection:text-white">
+      {/* 1. FULL-WIDTH MOODY HERO BANNER */}
+      <section className="relative w-full h-[52vh] min-h-[380px] lg:h-[60vh] overflow-hidden bg-obsidian flex items-center justify-center">
+        <Image
+          src="/images/home_golden_living_room.png"
+          alt="Ramon Bennett Interiors — Our Expertise"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-black/45" />
+
+        <div className="relative z-10 text-center text-white px-6 space-y-3">
+          <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.34em] text-white/85">
+            {locale === "en"
+              ? "INTERIORS · ARCHITECTURE · DESIGN"
+              : "INTERIORES · ARQUITETURA · DESIGN"}
+          </p>
+          <motion.h1
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="font-serif italic text-5xl sm:text-6xl lg:text-7xl font-light tracking-tight"
+          >
+            {locale === "en" ? "Our Expertise" : "Nossa Expertise"}
+          </motion.h1>
+        </div>
+      </section>
+
+      {/* 2. BEYOND THE SPACE + 3-COLUMN SECTOR SHOWCASE */}
+      <section className="bg-white py-16 lg:py-24 px-5 md:px-10">
+        <div className="max-w-[1220px] mx-auto space-y-12">
+          <div className="text-center max-w-2xl mx-auto space-y-4">
+            <h2 className="font-serif italic text-3xl sm:text-4xl lg:text-[42px] font-light text-espresso">
               {locale === "en"
-                ? "Architectural Disciplines & Bespoke Atelier Services"
-                : "Disciplinas Arquitetônicas & Serviços de Alta Marcenaria"}
-            </motion.h1>
-            <p className="mt-6 text-lg md:text-2xl text-[#524942] font-light leading-relaxed max-w-3xl">
+                ? "Beyond the Space. The Individual."
+                : "Além do Espaço. O Indivíduo."}
+            </h2>
+
+            <p className="font-sans text-[11px] uppercase tracking-[0.28em] text-espresso/85">
               {locale === "en"
-                ? "From single-room Neurodesign transformations in Kensington to turnkey residences and custom hardwood joinery in Salvador, every commission is executed under one unified family roof."
-                : "De transformações residenciais em Kensington a residências turnkey e marcenaria sob medida em Salvador, cada projeto é executado sob uma única governança familiar."}
+                ? "RESIDENTIAL  |  COMMERCIAL  |  HOSPITALITY"
+                : "RESIDENCIAL  |  COMERCIAL  |  HOSPITALIDADE"}
+            </p>
+
+            <p className="font-serif italic text-sm sm:text-base text-umber leading-relaxed pt-1">
+              {locale === "en"
+                ? "A design-led interior practice founded on the belief that homes, commercial spaces and hospitality environments should be a true expression of the individual."
+                : "Um estúdio guiado pela convicção de que residências, espaços corporativos e ambientes de hospitalidade devem ser uma expressão genuína de quem os habita."}
             </p>
           </div>
-          <div className="lg:col-span-4 flex lg:justify-end">
+
+          {/* 3-Column Sector Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-4">
+            {SECTORS.map((sector) => (
+              <Link
+                key={sector.id}
+                href={sector.href}
+                className="group block text-center space-y-4"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F8F8F6]">
+                  <Image
+                    src={sector.image}
+                    alt={sector.title[locale]}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover object-center transition-transform duration-1000 ease-editorial group-hover:scale-105"
+                  />
+                </div>
+                <div className="space-y-2 px-2">
+                  <h3 className="font-serif text-lg sm:text-xl tracking-[0.22em] uppercase text-espresso group-hover:text-bronze transition-colors font-light">
+                    {sector.title[locale]}
+                  </h3>
+                  <p className="font-serif italic text-xs sm:text-sm text-umber leading-relaxed">
+                    {sector.caption[locale]}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. OUR SERVICES — 4 ALTERNATING STAGGERED EDITORIAL ROWS */}
+      <section className="bg-white pb-20 lg:pb-28 px-5 md:px-10">
+        <div className="max-w-[1220px] mx-auto border-t border-espresso/15 pt-16 space-y-14 lg:space-y-20">
+          <div className="text-center">
+            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl tracking-[0.28em] uppercase text-espresso font-light">
+              {locale === "en" ? "OUR SERVICES" : "NOSSOS SERVIÇOS"}
+            </h2>
+          </div>
+
+          <div className="space-y-14 lg:space-y-20">
+            {SERVICES_ROWS.map((row, index) => {
+              const imageFirst = index % 2 === 0;
+              return (
+                <div
+                  key={row.title.en}
+                  className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-14 items-center"
+                >
+                  <div
+                    className={`md:col-span-6 ${
+                      imageFirst ? "md:order-1" : "md:order-2"
+                    }`}
+                  >
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F8F8F6]">
+                      <Image
+                        src={row.image}
+                        alt={row.imageAlt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover object-center transition-transform duration-1000 ease-editorial hover:scale-105"
+                      />
+                    </div>
+                  </div>
+
+                  <div
+                    className={`md:col-span-6 space-y-3 ${
+                      imageFirst
+                        ? "md:order-2 md:pl-4"
+                        : "md:order-1 md:pr-4"
+                    }`}
+                  >
+                    <h3 className="font-serif text-lg sm:text-xl lg:text-[22px] tracking-[0.18em] uppercase text-espresso font-light leading-snug">
+                      {row.title[locale]}
+                    </h3>
+                    <p className="font-serif italic text-sm sm:text-base text-umber leading-relaxed max-w-md">
+                      {row.description[locale]}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. DARK OLIVE-CHARCOAL FINAL CTA BAND */}
+      <section className="bg-[#2C2F24] text-white py-16 lg:py-20 px-6 text-center">
+        <div className="max-w-3xl mx-auto space-y-7">
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl tracking-[0.22em] uppercase font-light leading-relaxed">
+            {locale === "en" ? (
+              <>
+                Let&apos;s Create Something
+                <br />
+                Extraordinary.
+              </>
+            ) : (
+              <>
+                Vamos Criar Algo
+                <br />
+                Extraordinário.
+              </>
+            )}
+          </h2>
+
+          <div>
             <button
+              type="button"
               onClick={() => openConcierge()}
-              className="px-8 py-4 bg-[#181412] text-[#FFFFFF] hover:bg-[#8C6239] transition-colors font-mono text-xs uppercase tracking-[0.2em]"
+              className="inline-block border border-white/60 hover:bg-white hover:text-[#2C2F24] text-white px-9 py-3 text-[11px] uppercase tracking-[0.26em] transition-colors duration-300"
             >
-              {locale === "en" ? "Request Scope & Fee Proposal" : "Solicitar Proposta de Projeto"}
+              {locale === "en" ? "ENQUIRE" : "CONTATO"}
             </button>
           </div>
         </div>
       </section>
-
-      {/* The 3 Core Services Breakdown */}
-      <section className="max-w-[1440px] mx-auto px-6 md:px-12 py-24 md:py-32 space-y-16">
-        {SERVICES_DATA.map((service, idx) => {
-          const images = [
-            "/images/01_hero_salvador_london_penthouse.jpg",
-            "/images/04_bespoke_joinery_atelier_detail.jpg",
-            "/images/08_after_kensington_london_sanctuary.jpg",
-          ];
-          return (
-            <div
-              key={service.number}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 p-8 md:p-12 bg-[#F8F8F6] border border-[#181412]/10 items-center"
-            >
-              <div className="lg:col-span-5">
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#161311]">
-                  <Image
-                    src={images[idx] || images[0]}
-                    alt={service.title[locale]}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover"
-                  />
-                  <div className="absolute top-4 left-4 bg-[#161311]/90 text-[#FFFFFF] px-3.5 py-1.5 font-mono text-xs tracking-widest">
-                    DISCIPLINE {service.number}
-                  </div>
-                </div>
-              </div>
-
-              <div className="lg:col-span-7 space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#181412]/10 pb-4">
-                  <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#8C6239]">
-                    {service.scope[locale]}
-                  </span>
-                  <span className="font-mono text-xs text-[#524942]">
-                    LONDON • SALVADOR • INTERNATIONAL
-                  </span>
-                </div>
-
-                <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#181412]">
-                  {service.title[locale]}
-                </h2>
-
-                <p className="text-base md:text-lg text-[#524942] leading-relaxed">
-                  {service.description[locale]}
-                </p>
-
-                <div className="pt-2">
-                  <div className="font-mono text-xs uppercase tracking-[0.18em] text-[#181412] mb-4">
-                    {locale === "en" ? "Key Architectural Deliverables" : "Entregáveis Técnicos Inclusos"}
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {service.deliverables.map((item) => (
-                      <div
-                        key={item}
-                        className="flex items-start gap-2.5 text-sm text-[#181412] bg-[#FFFFFF] p-3.5 border border-[#181412]/10"
-                      >
-                        <Check className="w-4 h-4 text-[#8C6239] shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="pt-4 flex flex-wrap items-center gap-6">
-                  <button
-                    onClick={() => openConcierge(service.title.en)}
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-[#181412] text-[#FFFFFF] hover:bg-[#8C6239] transition-colors font-mono text-xs uppercase tracking-[0.2em]"
-                  >
-                    {locale === "en" ? "Commission This Discipline" : "Consultar Esta Modalidade"}
-                    <ArrowUpRight className="w-4 h-4" />
-                  </button>
-                  <Link
-                    href="/projects"
-                    className="font-mono text-xs uppercase tracking-[0.18em] text-[#8C6239] hover:text-[#181412]"
-                  >
-                    {locale === "en" ? "See Completed Case Studies →" : "Ver Estudos de Caso →"}
-                  </Link>
-                </div>
-              </div>
-            </div>
-          );
-        })}
-      </section>
-
-      {/* The 4-Stage Zero-Homework Commission Protocol */}
-      <StudioCommissionProtocol />
-
-      {/* Interactive London Transformation Proof */}
-      <section className="max-w-[1440px] mx-auto px-6 md:px-12 py-24 md:py-32">
-        <div className="max-w-3xl mb-12">
-          <h2 className="font-serif text-3xl sm:text-5xl text-[#181412] leading-tight">
-            {locale === "en"
-              ? "Case Study Proof: Kensington Townhouse Drawing Room"
-              : "Prova Real: Sala Vitoriana em Kensington, Londres"}
-          </h2>
-          <p className="mt-4 text-[#524942] text-base md:text-lg leading-relaxed">
-            {locale === "en"
-              ? "Slide to compare the unrestored Kensington drawing room with our completed smoked walnut library and honed Portland limestone hearth."
-              : "Arraste para comparar a sala original em Londres com a biblioteca em nogueira defumada e lareira em calcário Portland executadas pelo estúdio."}
-          </p>
-        </div>
-
-        <BeforeAfterSlider
-          projectSlug={kensingtonProject.slug}
-          projectTitle={kensingtonProject.title}
-          location={kensingtonProject.location}
-          coordinates={kensingtonProject.coordinates}
-          beforeImage={kensingtonProject.beforeImage}
-          afterImage={kensingtonProject.afterImage}
-          beforeLabel={kensingtonProject.beforeLabel}
-          afterLabel={kensingtonProject.afterLabel}
-          curePins={kensingtonProject.curePins}
-        />
-      </section>
-
-      {/* Interactive Neurodesign Tool */}
-      <NeurodesignExplorer />
     </div>
   );
 }

@@ -1,108 +1,76 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Instagram } from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
 import { useStudio } from "@/context/StudioContext";
-import { STUDIO_CONFIG, JOURNAL_ESSAYS } from "@/data/studioData";
-import StudioDispatches from "@/components/StudioDispatches";
 
-const SPEAKING_TOPICS = [
-  {
-    code: "KEYNOTE 01",
-    title: {
-      en: "The Architecture of Intimacy: How Physical Space Shapes Human Relationships",
-      pt: "A Arquitetura da Intimidade: Como o Espaço Físico Molda as Relações Humanas",
-    },
-    audience: {
-      en: "Luxury Hospitality Summits, Design Weeks (London / São Paulo), Private Members' Clubs",
-      pt: "Eventos de Hospitalidade de Luxo, Semanas de Design (Londres / São Paulo), Clubes Privados",
-    },
-    summary: {
-      en: "Drawing on 17 years in London across human sciences, law, and relationship psychology, Ramon explores why modern architectural layouts inadvertently script isolation—and how spatial psychology restores conversation, emotional safety, and desire.",
-      pt: "Com base em 17 anos em Londres nas ciências humanas, direito e psicologia das relações, Ramon explora como a arquitetura contemporânea influencia o distanciamento ou a conexão profunda entre casais e famílias.",
-    },
-  },
-  {
-    code: "KEYNOTE 02",
-    title: {
-      en: "Neurodesign & The Executive Sanctuary: Designing for Cognitive Recovery & ADHD",
-      pt: "Neurodesign e o Santuário Executivo: Projetando para Descompressão Cognitiva e TDAH",
-    },
-    audience: {
-      en: "Private Wealth & Family Offices, Architectural Forums, Leadership Retreats",
-      pt: "Family Offices, Fóruns de Arquitetura, Lideranças Executivas",
-    },
-    summary: {
-      en: "Why high-gloss, cold-lit luxury interiors trigger chronic nervous system fatigue, and how tactile Brazilian hardwoods, acoustic absorption (NRC 0.75+), and circadian lighting create high-performance cognitive sanctuaries.",
-      pt: "Por que interiores frios e reflexivos geram fadiga sensorial crônica, e como madeiras naturais, controle acústico e iluminação circadiana criam refúgios de alta recuperação mental.",
-    },
-  },
-  {
-    code: "KEYNOTE 03",
-    title: {
-      en: "Provenance Over Spectacle: Three Decades of Bespoke Bahian Craftsmanship",
-      pt: "Permanência Acima do Espetáculo: Três Décadas de Alta Marcenaria Baiana",
-    },
-    audience: {
-      en: "Design Academies, Collectible Design Panels, Cultural Institutions",
-      pt: "Academias de Design, Painéis de Design Colecionável, Instituições Culturais",
-    },
-    summary: {
-      en: "A personal reflection on bridging London architectural restraint with a 30-year family bespoke joinery workshop in Salvador led by Márcia Ribeiro and Mariana Figueiredo.",
-      pt: "Uma reflexão sobre a ponte entre o rigor arquitetônico londrino e a tradição de mais de 30 anos da oficina familiar de alta marcenaria em Salvador.",
-    },
-  },
-];
+interface InterviewEntry {
+  index: string;
+  question: { en: string; pt: string };
+  answer: { en: string; pt: string };
+}
 
-const INTELLECTUAL_TIMELINE = [
+const INTERVIEW_QA: InterviewEntry[] = [
   {
-    era: "LONDON · 17 YEARS",
-    discipline: {
-      en: "Human & Medical Sciences, Law & Psychotherapy",
-      pt: "Ciências Humanas e Médicas, Direito & Psicoterapia",
+    index: "01",
+    question: {
+      en: "How did seventeen years in London across human sciences, law, and psychotherapy lead you into luxury interior architecture?",
+      pt: "Como dezessete anos em Londres dedicados às ciências humanas, direito e psicoterapia conduziram você à arquitetura de interiores?",
     },
-    detail: {
-      en: "Built his adult life in London studying the biological, legal, and psychological architecture of human behaviour—learning to listen not only to what people say, but to what they struggle to put into words.",
-      pt: "Construiu sua trajetória adulta em Londres estudando as dimensões biológicas, jurídicas e psicológicas do comportamento humano — aprendendo a escutar não apenas o que é dito, mas o que permanece silencioso.",
+    answer: {
+      en: "On the surface those disciplines look distant from timber, stone, and upholstery, yet they share a single foundation: listening deeply to how people actually live. Most residential frustration is spatial before it is psychological. When a room creates harsh reverberation, cold evening light, or fragmented circulation, the nervous system stays subtly guarded. My role is to listen to what clients feel and translate that into calm, enduring proportion.",
+      pt: "À primeira vista parecem mundos distantes da madeira, da pedra e do estofado, mas compartilham a mesma raiz: escutar com profundidade como as pessoas realmente vivem. Grande parte do desgaste diário começa no espaço. Quando uma sala produz eco, iluminação fria à noite ou circulação fragmentada, o sistema nervoso permanece em alerta. Meu papel é escutar o que o cliente sente e traduzir isso em proporção calma e duradoura.",
     },
   },
   {
-    era: "SALVADOR · SINCE 1994",
-    discipline: {
-      en: "30+ Years of Family Bespoke Joinery & Governance",
-      pt: "30+ Anos de Alta Marcenaria Familiar & Governança",
+    index: "02",
+    question: {
+      en: "What changes when a studio designs around human relationships rather than showroom trends?",
+      pt: "O que muda quando um estúdio projeta para as relações humanas em vez de seguir tendências de vitrine?",
     },
-    detail: {
-      en: "Rooted in Aunt Márcia Ribeiro's three decades of master timber drafting and fabrication in Bahia, reinforced by sister Mariana Figueiredo's decade of legal and executive project delivery.",
-      pt: "Enraizado nas três décadas de maestria artesanal da tia Márcia Ribeiro em Salvador, fortalecido pelos dez anos de carreira jurídica e gestão executiva da irmã Mariana Figueiredo.",
+    answer: {
+      en: "A showroom interior photographs loudly and ages quickly. An interior conceived around human intimacy quietly supports conversation, solitude, and family rituals. We pay obsessive attention to acoustic softness, tactile natural finishes that age with dignity, and seating geometry that invites two people to turn naturally toward one another.",
+      pt: "Um interior de vitrine chama atenção imediata na foto, mas envelhece rápido. Um projeto guiado pelas relações humanas acolhe o diálogo, a pausa e os rituais familiares. Cuidamos do conforto acústico, de materiais naturais que ganham caráter com o tempo e da geometria do mobiliário que aproxima as pessoas naturalmente.",
     },
   },
   {
-    era: "CONVERGENCE · 2020–PRESENT",
-    discipline: {
-      en: "Ramon Bennett Interiors (London | Salvador)",
-      pt: "Ramon Bennett Interiors (Londres | Salvador)",
+    index: "03",
+    question: {
+      en: "What makes your family workshop in Salvador essential to your architectural work between London and Brazil?",
+      pt: "O que torna a oficina da família em Salvador essencial ao seu trabalho entre Londres e o Brasil?",
     },
-    detail: {
-      en: "Uniting @ramonbennettofficial (writing, speaking, human relationships) and @ramonbennettinteriors into a single philosophical practice: Spatial Psychology & Turnkey Luxury Architecture.",
-      pt: "Unindo @ramonbennettofficial (escrita, palestras e relações humanas) e @ramonbennettinteriors em uma única filosofia: Psicologia Espacial e Arquitetura de Interiores de Alto Padrão.",
+    answer: {
+      en: "True permanence sits in joinery tolerances. Working alongside my aunt Márcia Ribeiro, who brings more than thirty years of master bespoke woodworking, and my sister Mariana Figueiredo, who leads legal governance and operational delivery after a decade in law, allows us to draft full-scale millwork in-house and build rooms that feel cohesive down to every millimetre.",
+      pt: "A verdadeira permanência reside na precisão da marcenaria. Trabalhar ao lado de minha tia Márcia Ribeiro, com mais de trinta anos de maestria em marcenaria sob medida, e de minha irmã Mariana Figueiredo, que lidera a governança contratual e executiva após dez anos de advocacia, nos permite desenhar e executar peças exclusivas com rigor milimétrico.",
+    },
+  },
+  {
+    index: "04",
+    question: {
+      en: "When you begin a private residential or hospitality commission, what is the very first question you ask?",
+      pt: "Ao iniciar um projeto residencial ou de hospitalidade, qual é a primeira pergunta que você faz?",
+    },
+    answer: {
+      en: "Before speaking of colour palettes or stone slabs, we ask how the client hopes to feel when they cross the threshold at the end of an intense day—and which memories from their past deserve physical permanence in their future home.",
+      pt: "Antes de falar em cores ou mármores, perguntamos como o cliente deseja se sentir ao cruzar a porta ao final de um dia intenso — e quais memórias da sua história merecem ganhar forma permanente em seu futuro lar.",
     },
   },
 ];
 
 export default function FounderPage() {
-  const { locale, openConcierge } = useStudio();
+  const { locale, openConcierge, heroVideoUrl } = useStudio();
+  const [isPlayingVideo, setIsPlayingVideo] = useState(false);
+
+  const interviewVideoSrc = heroVideoUrl || "/videos/hero_ambient_loop.mp4";
 
   return (
     <div className="min-h-screen bg-white text-espresso selection:bg-espresso selection:text-white">
-      {/* SECTION 1: 50/50 FULL-BLEED EDITORIAL MAGAZINE SPREAD */}
+      {/* PART 1: 50/50 EDITORIAL MAGAZINE SPREAD (BIO OVERVIEW + FULL-BLEED PORTRAIT) */}
       <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[calc(100vh-108px)] bg-white border-b border-espresso/10">
-        {/* Left 50%: Pure White Editorial Print Page */}
+        {/* Left 50%: Pure White Editorial Print Page (No Instagram Repetition) */}
         <div className="flex flex-col justify-between px-6 sm:px-10 lg:px-10 xl:px-14 py-8 lg:py-12 bg-white">
-          {/* Top-Left Running Editorial Kicker */}
           <div className="space-y-1.5">
             <p className="font-serif text-xs sm:text-sm tracking-[0.26em] uppercase text-espresso">
               {locale === "en" ? "THE INTERVIEW" : "A ENTREVISTA"}
@@ -112,10 +80,8 @@ export default function FounderPage() {
             </p>
           </div>
 
-          {/* Generous Magazine Negative Space + Lower Asymmetric 2-Column Editorial Composition */}
           <div className="pt-10 lg:pt-16 pb-8">
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-8 lg:gap-8 xl:gap-10 items-start">
-              {/* Left Sub-Column: Monumental Uppercase Display Title + Editorial Lead */}
               <div className="sm:col-span-6 space-y-5">
                 <motion.h1
                   initial={{ opacity: 0, y: 18 }}
@@ -150,37 +116,22 @@ export default function FounderPage() {
 
                 <div className="w-10 h-[1px] bg-bronze/60" />
 
-                <div className="pt-2 space-y-2.5 text-[11px] uppercase tracking-[0.2em] font-sans">
-                  <div>
-                    <a
-                      href={STUDIO_CONFIG.instagramPersonal}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-umber hover:text-espresso transition-colors"
-                    >
-                      <Instagram className="w-3.5 h-3.5 text-bronze" />
-                      <span>@ramonbennettofficial</span>
-                      <ArrowUpRight className="w-3 h-3" />
-                    </a>
-                  </div>
-                  <div>
-                    <button
-                      type="button"
-                      onClick={() => openConcierge()}
-                      className="inline-flex items-center gap-1.5 text-espresso border-b border-espresso/40 pb-0.5 hover:text-bronze hover:border-bronze transition-colors"
-                    >
-                      <span>
-                        {locale === "en"
-                          ? "Private Consultation"
-                          : "Consulta Privada"}
-                      </span>
-                      <ArrowUpRight className="w-3 h-3" />
-                    </button>
-                  </div>
+                <div className="pt-2 text-[11px] uppercase tracking-[0.2em] font-sans">
+                  <button
+                    type="button"
+                    onClick={() => openConcierge()}
+                    className="inline-flex items-center gap-1.5 text-espresso border-b border-espresso/40 pb-0.5 hover:text-bronze hover:border-bronze transition-colors"
+                  >
+                    <span>
+                      {locale === "en"
+                        ? "Private Consultation"
+                        : "Consulta Privada"}
+                    </span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </button>
                 </div>
               </div>
 
-              {/* Right Sub-Column: Concise Magazine Body Paragraphs */}
               <div className="sm:col-span-6 space-y-4 text-[13.5px] sm:text-[14px] leading-[1.8] text-umber font-light">
                 <p>
                   {locale === "en"
@@ -206,14 +157,13 @@ export default function FounderPage() {
             </div>
           </div>
 
-          {/* Subtle Bottom Studio Credit */}
           <div className="pt-6 border-t border-espresso/10 flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.2em] text-umber/70">
             <span>RAMON BENNETT INTERIORS</span>
-            <span>@RAMONBENNETTOFFICIAL</span>
+            <span>LONDON | SALVADOR</span>
           </div>
         </div>
 
-        {/* Right 50%: Full-Bleed Edge-to-Edge Editorial Portrait (Zero Overlays, Zero Borders) */}
+        {/* Right 50%: Full-Bleed Edge-to-Edge Portrait (Zero Overlays, Zero Borders) */}
         <div className="relative min-h-[520px] lg:min-h-[calc(100vh-108px)] w-full overflow-hidden bg-[#EFECE7]">
           <Image
             src="/images/people_ramon.png"
@@ -226,167 +176,121 @@ export default function FounderPage() {
         </div>
       </section>
 
-      {/* SECTION 2: INTELLECTUAL TRAJECTORY (Warm #F4EFE8 Sophie Paterson Band, Borderless Hairline Columns) */}
+      {/* PART 2: THE INTERVIEW (WRITTEN Q&A EDITORIAL FEATURE ON WARM #F4EFE8 BAND) */}
       <section className="bg-[#F4EFE8] py-20 lg:py-28 px-6 md:px-12 border-b border-espresso/10">
-        <div className="max-w-[1360px] mx-auto">
-          <div className="max-w-3xl mb-14 space-y-3">
+        <div className="max-w-4xl mx-auto space-y-14">
+          <div className="text-center space-y-3">
             <span className="text-[11px] uppercase tracking-[0.28em] text-bronze block">
-              {locale === "en"
-                ? "PHILOSOPHY & TRAJECTORY"
-                : "FILOSOFIA & TRAJETÓRIA"}
+              {locale === "en" ? "IN CONVERSATION" : "EM CONVERSA"}
             </span>
-            <h2 className="font-serif text-3xl sm:text-5xl font-light text-espresso leading-[1.12]">
+            <h2 className="font-serif text-3xl sm:text-5xl font-light text-espresso tracking-tight">
               {locale === "en"
-                ? "The Intellectual Architecture Behind the Studio"
-                : "A Arquitetura Intelectual Por Trás do Estúdio"}
+                ? "The Interview: Space, Psychology & Craft"
+                : "A Entrevista: Espaço, Psicologia & Ofício"}
             </h2>
+            <div className="w-12 h-[1px] bg-bronze/60 mx-auto" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
-            {INTELLECTUAL_TIMELINE.map((item) => (
-              <div
-                key={item.era}
-                className="border-t border-espresso/15 pt-6 space-y-4"
+          <div className="divide-y divide-espresso/15 border-y border-espresso/15">
+            {INTERVIEW_QA.map((item) => (
+              <article
+                key={item.index}
+                className="py-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-start"
               >
-                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-bronze">
-                  {item.era}
-                </p>
-                <h3 className="font-serif text-2xl sm:text-3xl font-light text-espresso leading-snug">
-                  {item.discipline[locale]}
-                </h3>
-                <p className="text-sm text-umber font-light leading-relaxed">
-                  {item.detail[locale]}
-                </p>
-              </div>
+                <div className="md:col-span-5 space-y-2">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-bronze block">
+                    {`Q · ${item.index}`}
+                  </span>
+                  <h3 className="font-serif text-xl sm:text-2xl font-light text-espresso leading-snug">
+                    {item.question[locale]}
+                  </h3>
+                </div>
+                <div className="md:col-span-7">
+                  <p className="text-sm sm:text-base text-umber font-light leading-[1.85]">
+                    {item.answer[locale]}
+                  </p>
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* SECTION 3: PUBLIC SPEAKING, KEYNOTES & ADVISORY (Pure White Editorial Index) */}
-      <section className="bg-white py-20 lg:py-28 px-6 md:px-12 border-b border-espresso/10">
-        <div className="max-w-[1360px] mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-8">
-            <div className="max-w-3xl space-y-3">
-              <span className="text-[11px] uppercase tracking-[0.28em] text-bronze block">
-                {locale === "en"
-                  ? "SPEAKING & ADVISORY"
-                  : "PALESTRAS & CONSULTORIA"}
-              </span>
-              <h2 className="font-serif text-3xl sm:text-5xl font-light text-espresso leading-tight">
-                {locale === "en"
-                  ? "Public Speaking, Keynotes & Private Advisory"
-                  : "Palestras, Keynotes & Consultoria Privada"}
-              </h2>
-            </div>
+      {/* PART 3: THE INTERVIEW VIDEO (PURE WHITE CINEMA SECTION AT BOTTOM OF PAGE) */}
+      <section className="bg-white py-20 lg:py-28 px-5 md:px-10">
+        <div className="max-w-5xl mx-auto space-y-10">
+          <div className="text-center space-y-3">
+            <span className="text-[11px] uppercase tracking-[0.28em] text-bronze block">
+              {locale === "en" ? "ATELIER FILM" : "FILME DO ATELIER"}
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-espresso">
+              {locale === "en" ? "The Interview — Film" : "A Entrevista — Vídeo"}
+            </h2>
+            <p className="text-sm sm:text-base text-umber font-light max-w-xl mx-auto">
+              {locale === "en"
+                ? "Ramon Bennett reflects on listening, spatial psychology, and three decades of artisanal craftsmanship between London and Salvador."
+                : "Ramon Bennett reflete sobre a escuta, a psicologia espacial e três décadas de alta marcenaria entre Londres e Salvador."}
+            </p>
+          </div>
 
+          <div className="relative aspect-video w-full overflow-hidden bg-obsidian shadow-xl">
+            {isPlayingVideo ? (
+              <video
+                src={interviewVideoSrc}
+                poster="/images/home_golden_living_room.png"
+                controls
+                autoPlay
+                playsInline
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <>
+                <Image
+                  src="/images/home_golden_living_room.png"
+                  alt="Ramon Bennett — The Interview Film"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 1024px"
+                  className="object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-black/35 flex flex-col items-center justify-center p-6 text-center space-y-5">
+                  <button
+                    type="button"
+                    onClick={() => setIsPlayingVideo(true)}
+                    aria-label={
+                      locale === "en"
+                        ? "Play Interview Film"
+                        : "Assistir à Entrevista"
+                    }
+                    className="w-20 h-20 rounded-full bg-white/95 hover:bg-white text-espresso flex items-center justify-center shadow-2xl transition-transform duration-300 hover:scale-105"
+                  >
+                    <Play className="w-6 h-6 fill-current ml-1" />
+                  </button>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-white/90">
+                    {locale === "en"
+                      ? "WATCH THE INTERVIEW"
+                      : "ASSISTIR À ENTREVISTA"}
+                  </p>
+                </div>
+              </>
+            )}
+          </div>
+
+          <div className="pt-4 text-center">
             <button
               type="button"
               onClick={() => openConcierge()}
-              className="inline-flex items-center gap-2 border border-espresso px-7 py-3.5 text-xs uppercase tracking-[0.22em] text-espresso hover:bg-espresso hover:text-white transition-colors shrink-0"
+              className="inline-flex items-center gap-2.5 border border-espresso px-8 py-4 text-xs uppercase tracking-[0.24em] text-espresso hover:bg-espresso hover:text-white transition-colors duration-300"
             >
               <span>
                 {locale === "en"
-                  ? "Request Speaking or Press"
-                  : "Solicitar Palestra ou Imprensa"}
+                  ? "Schedule a Private Conversation"
+                  : "Agendar Conversa Privada"}
               </span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
           </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12">
-            {SPEAKING_TOPICS.map((topic) => (
-              <div
-                key={topic.code}
-                className="border-t border-espresso/15 pt-6 flex flex-col justify-between space-y-6"
-              >
-                <div className="space-y-3">
-                  <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-bronze">
-                    {topic.code}
-                  </div>
-                  <h3 className="font-serif text-2xl font-light text-espresso leading-snug">
-                    {topic.title[locale]}
-                  </h3>
-                  <p className="text-sm text-umber font-light leading-relaxed">
-                    {topic.summary[locale]}
-                  </p>
-                </div>
-                <div className="pt-4 border-t border-espresso/10">
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-bronze">
-                    {locale === "en" ? "Audience" : "Público"}
-                  </div>
-                  <div className="mt-1 text-xs text-espresso font-light">
-                    {topic.audience[locale]}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
-
-      {/* SECTION 4: SELECTED WRITING & ESSAYS (Borderless Magazine Reading Index) */}
-      <section className="bg-white py-20 lg:py-28 px-6 md:px-12">
-        <div className="max-w-[1360px] mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-14 gap-4">
-            <div className="space-y-2">
-              <span className="text-[11px] uppercase tracking-[0.28em] text-bronze block">
-                {locale === "en" ? "THE JOURNAL" : "O BLOG EDITORIAL"}
-              </span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-light text-espresso">
-                {locale === "en"
-                  ? "Selected Essays by Ramon Bennett"
-                  : "Ensaios Selecionados de Ramon Bennett"}
-              </h2>
-            </div>
-            <Link
-              href="/journal"
-              className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.22em] text-espresso border-b border-espresso/35 pb-0.5 hover:text-bronze hover:border-bronze transition-colors"
-            >
-              <span>
-                {locale === "en"
-                  ? "View All Journal Essays"
-                  : "Ver Todos os Ensaios"}
-              </span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            {JOURNAL_ESSAYS.map((essay) => (
-              <Link
-                key={essay.slug}
-                href={`/journal/${essay.slug}`}
-                className="group block space-y-4"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden bg-[#F8F8F6]">
-                  <Image
-                    src={essay.coverImage}
-                    alt={essay.title[locale]}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <div className="font-mono text-[10px] uppercase tracking-widest text-bronze">
-                    {essay.category[locale]} · {essay.readTime}
-                  </div>
-                  <h3 className="font-serif text-xl sm:text-2xl font-light text-espresso group-hover:text-bronze transition-colors leading-snug">
-                    {essay.title[locale]}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-umber font-light line-clamp-3 leading-relaxed">
-                    {essay.excerpt[locale]}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 5: SYMMETRICAL 4-LOGO-4 INSTAGRAM SHOWCASE */}
-      <StudioDispatches />
     </div>
   );
 }
