@@ -163,7 +163,7 @@ export default function HomePage() {
                   className="inline-flex items-center gap-2.5 border border-espresso px-7 py-3.5 text-xs uppercase tracking-[0.24em] text-espresso hover:bg-espresso hover:text-white transition-colors duration-300"
                 >
                   <span>
-                    {locale === "en" ? "Discover Our Story" : "Conheça Nossa História"}
+                    {locale === "en" ? "Read More" : "Saiba Mais"}
                   </span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
